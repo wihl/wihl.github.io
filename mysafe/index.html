@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mySafe — Offline-First Password Safe (.psafe3) Manager</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --pill-bg: #f0fdfa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #2dd4bf;
+        --pill-bg: #134e4a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 780px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 1.2rem; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <span class="badge">Client-Side Encrypted &bull; Zero Cloud Backend</span>
+      <h1>mySafe</h1>
+      <p>
+        <strong>mySafe</strong> is an offline-first, client-side encrypted password, TOTP, and
+        WebAuthn Passkey vault manager compatible with the open
+        <strong>Password Safe v3 (<code>.psafe3</code>)</strong> format across iOS, iPadOS,
+        macOS, and headless CLI systems (macOS and Linux / Raspberry Pi).
+      </p>
+
+      <h2>Core Security Architecture</h2>
+      <ul>
+        <li>
+          <strong>100% Local Client-Side Cryptography:</strong> Vaults are unlocked, edited, and
+          reconciled strictly on your device using standard <code>.psafe3</code> cryptography
+          (iterated <code>SHA-256</code> key stretching, <code>Twofish-256</code> encryption, and
+          <code>HMAC-SHA-256</code> authentication). Master passwords and decrypted entries never
+          leave your device.
+        </li>
+        <li>
+          <strong>Optional Least-Privilege Google Drive Sync (<code>drive.file</code>):</strong>
+          When you choose to synchronize a vault via Google Drive, <strong>mySafe</strong> requests
+          only the non-sensitive <code>https://www.googleapis.com/auth/drive.file</code> scope,
+          granting access strictly to the individual encrypted <code>.psafe3</code> vault files
+          created by <strong>mySafe</strong> or explicitly selected by you in Google Drive Picker.
+        </li>
+        <li>
+          <strong>Zero Developer Servers &amp; Zero Telemetry:</strong> <strong>mySafe</strong>
+          operates no backend servers, collects no analytics or crash telemetry, and connects
+          directly from your device to Google's official OAuth 2.0 and Drive v3 HTTPS endpoints
+          over TLS 1.3.
+        </li>
+        <li>
+          <strong>Strictly Offline AutoFill Extension:</strong> On iOS, iPadOS, and macOS, the
+          OS credential provider extension operates with zero network permissions against your
+          local encrypted vault cache.
+        </li>
+      </ul>
+
+      <h2>Legal &amp; Support</h2>
+      <p>
+        Read how <strong>mySafe</strong> handles local data and optional Google Drive
+        synchronization in our
+        <a href="https://wihl.github.io/mysafe/privacy.html">Privacy Policy</a> and
+        <a href="https://wihl.github.io/mysafe/terms.html">Terms of Service</a>.
+      </p>
+
+      <footer>
+        <a href="https://wihl.github.io/mysafe/privacy.html">Privacy Policy</a>
+        <a href="https://wihl.github.io/mysafe/terms.html">Terms of Service</a>
+        <a href="mailto:davidwihl@gmail.com">Contact: davidwihl@gmail.com</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
